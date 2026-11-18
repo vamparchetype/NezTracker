@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * PulseBento design tokens (docs/DESIGN.md) dipetakan ke variabel shadcn/ui.
+ * Radius mengikuti DESIGN: sm 8 · md 12 · lg 16 · xl 24 · 2xl 32.
+ */
+:root {
+  --background: #f3f2ee;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --primary-hover: #27272a;
+  --secondary: #f7f6f3;
+  --secondary-foreground: #18181b;
+  --muted: #f7f6f3;
+  --muted-foreground: #71717a;
+  --subtle-foreground: #a1a1aa;
+  --accent: #f7f6f3;
+  --accent-foreground: #18181b;
+  --destructive: #dc2626;
+  --border: #e4e4e7;
+  --border-subtle: #f0efea;
+  --input: #e4e4e7;
+  --ring: #7c3aed;
+
+  --surface-nested: #f7f6f3;
+  --surface-dark: #18181b;
+  --lavender: #d8cee8;
+  --lavender-deep: #7c3aed;
+  --pink: #f5d0fe;
+  --mint: #dcfce7;
+  --cream: #fef3c7;
+  --success: #16a34a;
+  --warning: #d97706;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --sky: #e0f2fe;
+  /* Teks di atas latar pastel (lavender/pink/mint/cream/sky). Gelap di light, terang di dark. */
+  --on-pastel: #18181b;
+  /* Teks status di atas latar pastel senada: lolos WCAG AA 4.5:1 untuk caption 12px */
+  --on-mint: #166534;
+  --on-cream: #92400e;
+
+  --chart-1: #7c3aed;
+  --chart-2: #16a34a;
+  --chart-3: #d97706;
+  --chart-4: #db2777;
+  --chart-5: #18181b;
+
+  --sidebar: #18181b;
+  --sidebar-foreground: #f4f4f5;
+
+  --shadow-card: 0 2px 12px -2px rgba(24, 24, 27, 0.04), 0 1px 3px -1px rgba(24, 24, 27, 0.02);
+  --shadow-floating: 0 12px 24px -6px rgba(24, 24, 27, 0.12);
+}
+
+.dark {
+  --background: #0f0f11;
+  --foreground: #f4f4f5;
+  --card: #18181b;
+  --card-foreground: #f4f4f5;
+  --popover: #1f1f23;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #18181b;
+  --primary-hover: #e4e4e7;
+  --secondary: #232328;
+  --secondary-foreground: #f4f4f5;
+  --muted: #232328;
+  --muted-foreground: #a1a1aa;
+  --subtle-foreground: #71717a;
+  --accent: #232328;
+  --accent-foreground: #f4f4f5;
+  --destructive: #f87171;
+  --border: #2e2e33;
+  --border-subtle: #26262b;
+  --input: #34343a;
+  --ring: #a78bfa;
+
+  --surface-nested: #232328;
+  --surface-dark: #000000;
+  --lavender: #3b3150;
+  --lavender-deep: #a78bfa;
+  --pink: #4a2350;
+  --mint: #12341f;
+  --cream: #3a2d0c;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error-container: #4a1414;
+  --on-error-container: #fecaca;
+  --sky: #0c2a3d;
+  --on-pastel: #f4f4f5;
+  --on-mint: #4ade80;
+  --on-cream: #fbbf24;
+
+  --sidebar: #000000;
+  --sidebar-foreground: #f4f4f5;
+
+  --shadow-card: 0 0 0 1px #26262b;
+  --shadow-floating: 0 12px 24px -6px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-nested: var(--surface-nested);
+  --color-surface-dark: var(--surface-dark);
+  --color-lavender: var(--lavender);
+  --color-lavender-deep: var(--lavender-deep);
+  --color-pink: var(--pink);
+  --color-mint: var(--mint);
+  --color-cream: var(--cream);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-sky: var(--sky);
+  --color-on-pastel: var(--on-pastel);
+  --color-on-mint: var(--on-mint);
+  --color-on-cream: var(--on-cream);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-floating: var(--shadow-floating);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Kartu bento: radius 24, padding 24, bayangan tipis */
+  .bento {
+    @apply rounded-xl bg-card p-6 text-card-foreground shadow-card;
+  }
+  .bento-nested {
+    @apply rounded-lg bg-nested p-4;
+  }
+  .text-kpi {
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 768px) {
+    .text-kpi {
+      font-size: 36px;
+      line-height: 42px;
+      letter-spacing: -0.03em;
+    }
+  }
+  .text-headline-lg {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .text-headline-md {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .text-caption {
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+}

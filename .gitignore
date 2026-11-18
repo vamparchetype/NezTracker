@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+.vercel/
+.claude/settings.local.json
+# Panduan skills library, tidak terkait aplikasi ini
+docs/CLAUDE.md
